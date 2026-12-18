@@ -45,7 +45,7 @@ test("operator language remains independent of main Show availability", () => {
     Run["skipTutorial"]
   >();
   expectTypeOf<LanguagePanelOptions["run"]>().toEqualTypeOf<
-    Pick<Run, "setLanguage">
+    Pick<Run, "setLanguage" | "setSubtitles">
   >();
   expectTypeOf<LanguagePanelOptions>().not.toHaveProperty("show");
   expectTypeOf<LanguagePanelOptions>().not.toHaveProperty("readShow");

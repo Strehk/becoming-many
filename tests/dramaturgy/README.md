@@ -30,6 +30,12 @@ outlasts its slot. `piece-schedule.test.ts` consumes the same `cueSlots` rather
 than deriving slot ends a second time, so the guarantee and the conductor's
 timeline cannot drift apart.
 
+`subtitle-catalog.test.ts` locks the subtitle lines against the recordings:
+in every narration language and recording, lines run forward without
+overlapping, stay inside the recording, and carry text in every subtitle
+language; the lookup shows nothing when off, outside a cue, or between lines, and each
+line's presence ramps in from its start and out to its end.
+
 The narration player is DOM-bound, and tests here stay pure, so its decision
 logic was kept in `src/dramaturgy` where it can be covered. `tests/sound/`
 covers the drone organ's pure half.

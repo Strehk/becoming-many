@@ -128,7 +128,10 @@
         "patterns": [
           "src/dramaturgy/narration-catalog.ts",
           "src/dramaturgy/narration-schedule.ts",
-          "src/dramaturgy/schedule-layout.ts"
+          "src/dramaturgy/schedule-layout.ts",
+          "src/dramaturgy/subtitle-catalog.ts",
+          "src/dramaturgy/subtitles-en-narration.ts",
+          "src/dramaturgy/subtitles-de-narration.ts"
         ]
       },
       {

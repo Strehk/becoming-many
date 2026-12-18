@@ -28,6 +28,8 @@ export type StaticCopyKey =
   | "transport.stop"
   | "transport.stopTitle"
   | "narration.label"
+  | "subtitles.label"
+  | "subtitles.off"
   | "preview.label"
   | "timeline.label"
   | "timeline.readout"
@@ -166,6 +168,8 @@ const ENGLISH: ConductorCopy = {
     "transport.stop": "Stop",
     "transport.stopTitle": "Reset time and flight position",
     "narration.label": "Narration language",
+    "subtitles.label": "Subtitles",
+    "subtitles.off": "Off",
     "preview.label": "Experience preview",
     "timeline.label": "Show timeline",
     "timeline.readout": "Elapsed and total show time",
@@ -268,6 +272,8 @@ const GERMAN: ConductorCopy = {
     "transport.stop": "Stopp",
     "transport.stopTitle": "Zeit und Flugposition zurücksetzen",
     "narration.label": "Sprache der Erzählung",
+    "subtitles.label": "Untertitel",
+    "subtitles.off": "Aus",
     "preview.label": "Vorschau des Erlebnisses",
     "timeline.label": "Ablauf",
     "timeline.readout": "Verstrichene und gesamte Spielzeit",

@@ -1,5 +1,6 @@
 import type { NarrationLanguage } from "../../dramaturgy/narration-catalog";
 import type { ShowLevelName } from "../../dramaturgy/narration-schedule";
+import type { SubtitleChoice } from "../../dramaturgy/subtitle-catalog";
 import type { RunPlayback } from "../../levels/run-contract";
 import type { M5Observation } from "../../m5/m5-contract";
 import type { XrSessionState } from "../../world/xr-contract";
@@ -12,6 +13,7 @@ export interface ConductorViewState {
   readonly playback: RunPlayback;
   readonly timeScale: number;
   readonly language: NarrationLanguage | undefined;
+  readonly subtitles: SubtitleChoice | undefined;
   readonly activeLevel: ShowLevelName | "tutorial";
   /** Anything but "running" freezes show time while looking like a pause. */
   readonly audioState: AudioContextState;

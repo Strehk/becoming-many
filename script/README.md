@@ -36,10 +36,12 @@ nothing is unrecorded.
 | finale (7) | Finale **and** Overload |
 | return (8) | Return |
 
-The mapping was reconstructed from delivery rate — sections 1-6 run at 78-96
-words per minute in both languages, and only the merged reading of file 7 lands
-in that band, where Finale alone would need an implausible 32.5. **Confirm it
-by listening before the cue times are tuned.**
+The mapping was reconstructed from delivery rate and is confirmed by a
+transcription of the recordings: both finale takes read Finale and Overload.
+[`transcripts.md`](transcripts.md) holds that unedited machine transcription of
+every narration and tutorial recording, with timestamps. It records what was
+spoken, including where a reading departs from the script; the script stays
+authoritative, and the subtitles follow it.
 
 ## Notes
 

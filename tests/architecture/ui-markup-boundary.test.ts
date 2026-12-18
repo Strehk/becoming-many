@@ -24,6 +24,12 @@ test("the root page is the web release's menu, bootstrapped from web/", () => {
   expect(html).toContain('<script type="module" src="../../web/main.js">');
 });
 
+/** Off-document canvases painted into textures by their content owner. */
+const RENDERING_CANVASES = [
+  "modules/end-credits/end-credits-texture.ts",
+  "modules/subtitles/subtitle-texture.ts",
+];
+
 test("authored browser markup stays in UI and rendering canvases stay off-document", async () => {
   const parsing =
     /\b(?:innerHTML|outerHTML|insertAdjacentHTML|DOMParser)\b|\bdocument\.write\s*\(/;
@@ -32,10 +38,7 @@ test("authored browser markup stays in UI and rendering canvases stay off-docume
     for await (const name of new Bun.Glob("**/*.ts").scan(join(ROOT, folder))) {
       const source = readFileSync(join(ROOT, folder, name), "utf8");
       expect(source, `${folder}/${name}`).not.toMatch(parsing);
-      if (
-        folder === "src" &&
-        name === "modules/end-credits/end-credits-texture.ts"
-      ) {
+      if (folder === "src" && RENDERING_CANVASES.includes(name)) {
         expect(source.match(construction)?.[0]).toBe("createElement");
         expect(source).toContain('document.createElement("canvas")');
         expect(source).not.toMatch(

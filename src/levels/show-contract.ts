@@ -7,6 +7,7 @@ import type {
 import type { PassageSchedule } from "../dramaturgy/passage-schedule";
 import type { ShowClock, ShowTimeSample } from "../dramaturgy/show-clock";
 import type { ShowLevelState, ShowSense } from "../dramaturgy/show-levels";
+import type { SubtitleChoice } from "../dramaturgy/subtitle-catalog";
 import type { DroneOrgan } from "../sound/drone-organ/organ-frame";
 import type { AudioTimebase, NarrationPlayer } from "../sound/playback";
 import type { WorldModule } from "../world/module-runtime";
@@ -19,6 +20,8 @@ interface PresentationFade {
 export interface ShowRequest {
   readonly schedule: NarrationSchedule;
   readonly language: NarrationLanguage;
+  /** Absent means no subtitles; the choice is independent of the narration language. */
+  readonly subtitles?: SubtitleChoice;
   /** Borrow the level catalog directly; do not author a second state table. */
   readonly states: Readonly<Record<ShowLevelName, ShowLevelState>>;
   /**
@@ -44,6 +47,9 @@ export interface RunningShow {
   readonly readActiveLevel: () => ShowLevelName;
   /** Replace narration at the current position without changing playback state. */
   readonly setLanguage: (language: NarrationLanguage) => void;
+  readonly readSubtitles: () => SubtitleChoice;
+  /** Show another subtitle language, or none, from the current line on. */
+  readonly setSubtitles: (choice: SubtitleChoice) => void;
   readonly readAudioState: () => AudioContextState;
 }
 
@@ -89,6 +95,12 @@ export interface ShowWorldReach {
    * credits are not a sense, and the panel costs no draw while hidden.
    */
   readonly setEndCreditsPresence?: (presence: number) => void;
+  /**
+   * The subtitle line to show, every frame, and its presence from 0 to 1 for
+   * the fade; undefined text shows none. Not a gate: the panel repaints only
+   * when the line changes and costs no draw while empty.
+   */
+  readonly showSubtitle?: (text: string | undefined, presence: number) => void;
   /** Places the authored animal crossings; composed only for a show. */
   readonly followPassages?: (showTimeSeconds: number) => void;
 

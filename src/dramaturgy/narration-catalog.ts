@@ -27,7 +27,8 @@ interface NarrationAsset {
  * unrecorded. Reconstructed from delivery rate — sections 1-6 run at 78-96
  * words per minute in both languages, and only the merged reading of file 7
  * lands in that band (85.6 EN, 83.6 DE), where Finale alone would need an
- * implausible 32.5. Confirm by listening before the cue times are tuned.
+ * implausible 32.5. A transcription of the recordings (`script/transcripts.md`)
+ * confirms it: both finale takes read Finale and Overload.
  *
  * Cue ids reuse the sense vocabulary the levels already use, so a cue and the
  * sense it introduces are named the same thing.

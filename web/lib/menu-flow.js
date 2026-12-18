@@ -442,11 +442,13 @@ const PARTNERS = [
 export const REPOSITORY_URL = "https://github.com/Strehk/becoming-many";
 
 const STORAGE_KEY = "becoming-many-menu-settings";
+const SUBTITLE_CHOICES = ["off", "de", "en", "fr"];
 const DEFAULT_SETTINGS = {
   // The web release opens in English; the installation keeps German.
   language: "en",
   volume: 70,
-  subtitles: true,
+  // "off" or the language the narration is read in; French has no voice of its own.
+  subtitles: "en",
   quality: "high",
   invert: false,
   autopilot: false,
@@ -481,6 +483,7 @@ function readSettings() {
     // Unreadable storage starts from the defaults.
   }
   const settings = { ...DEFAULT_SETTINGS, ...stored };
+  settings.subtitles = readSubtitleSetting(stored.subtitles, settings.language);
   // One setting steers now; a phone starts with the wheel, and an earlier
   // phone choice (360°) carries over.
   const phone =
@@ -500,6 +503,14 @@ function readSettings() {
     settings.control = RECOMMENDED_CONTROL[own];
   delete settings.steering;
   return settings;
+}
+
+/** Earlier visits stored subtitles as a switch: on meant the narration's own. */
+function readSubtitleSetting(stored, language) {
+  if (typeof stored === "boolean") return stored ? language : "off";
+  return SUBTITLE_CHOICES.includes(stored)
+    ? stored
+    : DEFAULT_SETTINGS.subtitles;
 }
 
 function writeSettings(settings) {
@@ -630,7 +641,12 @@ function buildSettings(slot) {
         ["en", null, "EN"],
       ]),
       range("volume"),
-      toggle("subtitles"),
+      segmented("subtitles", [
+        ["off", "off"],
+        ["de", null, "DE"],
+        ["en", null, "EN"],
+        ["fr", null, "FR"],
+      ]),
     ),
     group(
       "groupFlight",
@@ -1031,6 +1047,9 @@ export function createMenuFlow(options = {}) {
   }
 
   function updateSetting(key, value) {
+    // Subtitles in the narration's own language move along with it.
+    if (key === "language" && settings.subtitles === settings.language)
+      settings.subtitles = value;
     settings[key] = value;
     // A chosen way of steering is kept, whatever the device is taken for.
     if (key === "control") settings.controlChosen = true;

@@ -57,6 +57,7 @@ const experience = Promise.all([
   import("../src/levels/connections.level"),
   import("../src/dramaturgy/narration-catalog"),
   import("../src/dramaturgy/end-credits"),
+  import("../src/dramaturgy/subtitle-catalog"),
 ]);
 
 /** @type {import("../src/levels/run-contract").Run | undefined} */
@@ -109,6 +110,7 @@ const menu = createMenuFlow({
   settingKeys: [
     "language",
     "volume",
+    "subtitles",
     "quality",
     "invert",
     "control",
@@ -716,6 +718,7 @@ async function startExperience() {
     { level: connectionsLevel },
     { resolveNarrationLanguage, narrationDurationSeconds },
     { endCreditsPresenceAt },
+    { resolveSubtitleChoice },
   ] = await experience;
   viewport.hidden = false;
   run = await startLevel(
@@ -732,6 +735,7 @@ async function startExperience() {
       show: {
         schedule: PIECE_SCHEDULE,
         language: resolveNarrationLanguage(menu.settings.language),
+        subtitles: resolveSubtitleChoice(menu.settings.subtitles),
         states: LEVEL_CATALOG,
         passages: PIECE_PASSAGES,
       },
@@ -1105,6 +1109,8 @@ function applySettings(_settings, key) {
     run.setLanguage(settings.language);
     fetchVoices(settings.language);
   }
+  if (run.readSubtitles() !== settings.subtitles)
+    run.setSubtitles(settings.subtitles);
 }
 menu.on("settings", applySettings);
 

@@ -36,6 +36,11 @@ import {
   senseStandingAt,
   showLevelAt,
 } from "../dramaturgy/show-levels";
+import {
+  type SubtitleChoice,
+  subtitlePresenceAt,
+  subtitleTextAt,
+} from "../dramaturgy/subtitle-catalog";
 import type { NarrationPlayer, NarrationRecording } from "../sound/playback";
 import type {
   RunningShow,
@@ -99,6 +104,7 @@ class Show implements ShowRuntime, RunningShow {
     hiHat: 0,
   };
   private language: NarrationLanguage;
+  private subtitles: SubtitleChoice;
   private narration: NarrationPlayer | undefined;
 
   private unloading: Promise<void> | undefined;
@@ -110,6 +116,7 @@ class Show implements ShowRuntime, RunningShow {
     private readonly openingLevel: ShowLevelName,
   ) {
     this.language = request.language;
+    this.subtitles = request.subtitles ?? "off";
   }
 
   prepare(): void {
@@ -250,11 +257,21 @@ class Show implements ShowRuntime, RunningShow {
   readonly update = (): void => {
     if (this.unloading) return;
     const showTime = this.clock.sample();
+    const position = narrationCueAt(
+      this.request.schedule,
+      showTime.timeSeconds,
+    );
     this.narration?.follow({
-      position: narrationCueAt(this.request.schedule, showTime.timeSeconds),
+      position,
       isPlaying: showTime.isPlaying,
       timeScale: showTime.timeScale,
     });
+    // Timed to the requested narration, which is the one heard once a
+    // language replacement has settled.
+    this.options.reach.showSubtitle?.(
+      subtitleTextAt(position, this.language, this.subtitles),
+      subtitlePresenceAt(position, this.language),
+    );
     this.followWorld(showTime.timeSeconds);
     this.followOrgan(showTime);
   };
@@ -274,6 +291,10 @@ class Show implements ShowRuntime, RunningShow {
     this.prepareNarration();
   };
 
+  readonly setSubtitles = (choice: SubtitleChoice): void => {
+    this.subtitles = choice;
+  };
+
   readonly play = (): void => {
     this.clock.play();
   };
@@ -291,6 +312,7 @@ class Show implements ShowRuntime, RunningShow {
     else this.clock.play();
   };
   readonly readLanguage = (): NarrationLanguage => this.language;
+  readonly readSubtitles = (): SubtitleChoice => this.subtitles;
   readonly readActiveLevel = (): ShowLevelName =>
     this.activeLevel ?? this.openingLevel;
   readonly readAudioState = (): AudioContextState =>
@@ -310,6 +332,8 @@ class Show implements ShowRuntime, RunningShow {
     readActiveLevel: this.readActiveLevel,
     readAudioState: this.readAudioState,
     setLanguage: this.setLanguage,
+    readSubtitles: this.readSubtitles,
+    setSubtitles: this.setSubtitles,
   };
 }
 

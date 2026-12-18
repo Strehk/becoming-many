@@ -6,5 +6,8 @@
     "directory": "./dist",
     // Unknown paths answer with the menu's own error page (public/404.html).
     "not_found_handling": "404-page"
-  }
+  },
+  // Pull request branches deploy with `wrangler preview`, which needs this
+  // block; assets and compatibility stay at the top level and apply to both.
+  "previews": {}
 }
