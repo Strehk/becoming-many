@@ -33,7 +33,8 @@ timeline cannot drift apart.
 `subtitle-catalog.test.ts` locks the subtitle lines against the recordings:
 in every narration language and recording, lines run forward without
 overlapping, stay inside the recording, and carry text in every subtitle
-language; the lookup shows nothing when off, outside a cue, or between lines.
+language; the lookup shows nothing when off, outside a cue, or between lines, and each
+line's presence ramps in from its start and out to its end.
 
 The narration player is DOM-bound, and tests here stay pure, so its decision
 logic was kept in `src/dramaturgy` where it can be covered. `tests/sound/`

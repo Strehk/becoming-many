@@ -38,6 +38,7 @@ import {
 } from "../dramaturgy/show-levels";
 import {
   type SubtitleChoice,
+  subtitlePresenceAt,
   subtitleTextAt,
 } from "../dramaturgy/subtitle-catalog";
 import type { NarrationPlayer, NarrationRecording } from "../sound/playback";
@@ -269,6 +270,7 @@ class Show implements ShowRuntime, RunningShow {
     // language replacement has settled.
     this.options.reach.showSubtitle?.(
       subtitleTextAt(position, this.language, this.subtitles),
+      subtitlePresenceAt(position, this.language),
     );
     this.followWorld(showTime.timeSeconds);
     this.followOrgan(showTime);

@@ -7,6 +7,7 @@ import {
 import {
   resolveSubtitleChoice,
   SUBTITLE_LANGUAGES,
+  subtitlePresenceAt,
   subtitleTextAt,
 } from "../../src/dramaturgy/subtitle-catalog";
 import { DE_NARRATION_SUBTITLES } from "../../src/dramaturgy/subtitles-de-narration";
@@ -63,6 +64,25 @@ describe("subtitleTextAt", () => {
       offsetSeconds: first.untilSeconds,
     };
     expect(subtitleTextAt(end, "en", "en")).not.toBe(first.text.en);
+  });
+});
+
+describe("subtitlePresenceAt", () => {
+  const [line] = EN_NARRATION_SUBTITLES.prologue;
+  if (!line) throw new Error("The prologue needs subtitle lines");
+  const at = (offsetSeconds: number) =>
+    subtitlePresenceAt({ cueId: "prologue", offsetSeconds }, "en");
+
+  test("fades in from the start and out to the end of a line", () => {
+    expect(at(line.atSeconds)).toBe(0);
+    expect(at(line.atSeconds + 0.1)).toBeCloseTo(0.5);
+    expect(at((line.atSeconds + line.untilSeconds) / 2)).toBe(1);
+    expect(at(line.untilSeconds - 0.1)).toBeCloseTo(0.5);
+  });
+
+  test("is zero outside every line", () => {
+    expect(at(0)).toBe(0);
+    expect(subtitlePresenceAt(undefined, "en")).toBe(0);
   });
 });
 

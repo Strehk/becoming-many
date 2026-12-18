@@ -16,7 +16,10 @@ is one plane in the scene, and headset, desktop and phone share one path.
 `CanvasTexture`, created on load and disposed on unload. `show(text)` is the
 single driver: Show calls it every frame with the line from
 `src/dramaturgy/subtitle-catalog.ts`, and the panel repaints only when the
-text changes. `undefined` hides the panel.
+text changes. A presence from 0 to 1 travels with it: each line fades in
+over its first 0.2 seconds and out over its last, derived from show time, and
+the panel applies it as the material's opacity, so the fade needs no repaint.
+`undefined` or a presence of zero hides the panel.
 
 The line trails the gaze (`worldDirection`) at a fixed distance, a little below
 its centre, and turns with the head's up axis. It is drawn last without depth

@@ -29,8 +29,11 @@ interface SubtitlePanelOptions {
 /** The module beside the one driver a show steers the panel through. */
 interface SubtitlePanelHandle {
   readonly module: WorldModule;
-  /** Called every frame; repaints only when the text changes. */
-  readonly show: (text: string | undefined) => void;
+  /**
+   * Called every frame; repaints only when the text changes. Presence (0 to 1)
+   * is the material's opacity, which fades the line without a repaint.
+   */
+  readonly show: (text: string | undefined, presence: number) => void;
 }
 
 interface SubtitleResources {
@@ -40,8 +43,10 @@ interface SubtitleResources {
 
 /**
  * One plane, one material, one texture, and one draw call while a line shows;
- * none between lines. The line trails the gaze instead of being bolted to it,
- * which is calmer in a headset and still never lost behind the visitor.
+ * none between lines. Each line fades in and out through the material's
+ * opacity, which multiplies the alpha already painted. The line trails the
+ * gaze instead of being bolted to it, which is calmer in a headset and still
+ * never lost behind the visitor.
  */
 export function createSubtitlePanel(
   options: SubtitlePanelOptions,
@@ -50,12 +55,15 @@ export function createSubtitlePanel(
   const followDirection = new Vector3();
   let resources: SubtitleResources | undefined;
   let text: string | undefined;
+  let presence = 0;
   let isActive = false;
   let needsSnap = true;
 
   function applyText(): void {
     if (!resources) return;
-    const visible = isActive && text !== undefined;
+    resources.panel.material.opacity = presence;
+    // Hidden rather than drawn at zero, so a faded-out line costs no draw.
+    const visible = isActive && text !== undefined && presence > 0;
     if (visible && !resources.panel.visible) needsSnap = true;
     resources.panel.visible = visible;
   }
@@ -81,10 +89,11 @@ export function createSubtitlePanel(
   }
 
   return {
-    show: (next): void => {
-      if (next === text) return;
+    show: (next, nextPresence): void => {
+      if (next === text && nextPresence === presence) return;
+      if (next !== text && next !== undefined) resources?.canvas.paint(next);
       text = next;
-      if (text !== undefined) resources?.canvas.paint(text);
+      presence = nextPresence;
       applyText();
     },
 

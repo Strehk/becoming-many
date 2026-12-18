@@ -51,6 +51,21 @@ export function resolveSubtitleChoice(
   return SUBTITLE_LANGUAGES.find((language) => language === requested) ?? "off";
 }
 
+/** Seconds each line takes to fade in after it starts and out before it ends. */
+const SUBTITLE_FADE_SECONDS = 0.2;
+
+/** The authored line, not a copy, so following it every frame allocates nothing. */
+function subtitleLineAt(
+  position: NarrationCuePosition,
+  narrationLanguage: NarrationLanguage,
+): SubtitleLine | undefined {
+  return NARRATION_SUBTITLES[narrationLanguage][position.cueId].find(
+    (candidate) =>
+      position.offsetSeconds >= candidate.atSeconds &&
+      position.offsetSeconds < candidate.untilSeconds,
+  );
+}
+
 /**
  * The text on screen at this narration position, or undefined between lines,
  * outside every cue, and when subtitles are off. The position's offset is
@@ -62,11 +77,26 @@ export function subtitleTextAt(
   choice: SubtitleChoice,
 ): string | undefined {
   if (!position || choice === "off") return undefined;
-  const lines = NARRATION_SUBTITLES[narrationLanguage][position.cueId];
-  const line = lines.find(
-    (candidate) =>
-      position.offsetSeconds >= candidate.atSeconds &&
-      position.offsetSeconds < candidate.untilSeconds,
+  return subtitleLineAt(position, narrationLanguage)?.text[choice];
+}
+
+/**
+ * How present the line at this position is, 0 to 1: a quick ramp in from its
+ * start and out to its end, derived from show time alone, so a seek or a
+ * pause lands mid-fade exactly where playing through would have.
+ */
+export function subtitlePresenceAt(
+  position: NarrationCuePosition | undefined,
+  narrationLanguage: NarrationLanguage,
+): number {
+  if (!position) return 0;
+  const line = subtitleLineAt(position, narrationLanguage);
+  if (!line) return 0;
+  const sinceStart = position.offsetSeconds - line.atSeconds;
+  const untilEnd = line.untilSeconds - position.offsetSeconds;
+  return Math.min(
+    1,
+    sinceStart / SUBTITLE_FADE_SECONDS,
+    untilEnd / SUBTITLE_FADE_SECONDS,
   );
-  return line?.text[choice];
 }

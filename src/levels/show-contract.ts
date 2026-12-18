@@ -96,10 +96,11 @@ export interface ShowWorldReach {
    */
   readonly setEndCreditsPresence?: (presence: number) => void;
   /**
-   * The subtitle line to show, every frame; undefined shows none. Not a gate:
-   * the panel repaints only when the line changes and costs no draw while empty.
+   * The subtitle line to show, every frame, and its presence from 0 to 1 for
+   * the fade; undefined text shows none. Not a gate: the panel repaints only
+   * when the line changes and costs no draw while empty.
    */
-  readonly showSubtitle?: (text: string | undefined) => void;
+  readonly showSubtitle?: (text: string | undefined, presence: number) => void;
   /** Places the authored animal crossings; composed only for a show. */
   readonly followPassages?: (showTimeSeconds: number) => void;
 
