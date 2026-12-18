@@ -69,6 +69,7 @@ import {
 } from "../modules/start/point-cloud/point-cloud.module";
 import { createStartModule } from "../modules/start/start.module";
 import type { StartExperience } from "../modules/start/start-contract";
+import { createSubtitlePanel } from "../modules/subtitles/subtitle-panel";
 import { createGroundOccluder } from "../modules/terrain/ground-occluder";
 import { createTerrainModule } from "../modules/terrain/terrain";
 import { createTerrainColors } from "../modules/terrain/terrain-colors";
@@ -244,6 +245,11 @@ export async function composeLevel({
       : undefined;
 
     if (endCredits) createdModules.add(endCredits.module);
+    // Subtitles follow the narration, which only a show plays.
+    const subtitles = forShow
+      ? createSubtitlePanel({ scene: world.scene, viewpoint: world.viewpoint })
+      : undefined;
+    if (subtitles) createdModules.add(subtitles.module);
 
     // Zero intensity omits the sense entirely, including its GPU resources.
     const echoDepth =
@@ -324,6 +330,7 @@ export async function composeLevel({
     add(undefined, passages?.module);
     add(undefined, passageSwarm);
     add(undefined, endCredits?.module);
+    add(undefined, subtitles?.module);
     return {
       worldSurface,
       voice,
@@ -351,6 +358,7 @@ export async function composeLevel({
         worldFades: { structure: structureFade, animals: animalsFade },
         setSkyBackground: magnetic?.setSkyBackground,
         setEndCreditsPresence: endCredits?.setPresence,
+        showSubtitle: subtitles?.show,
         followPassages: passages?.followShowTime,
         readMotionActorCenters: motion?.readActorCenters,
       },

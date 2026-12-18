@@ -1,5 +1,6 @@
 import { resolveNarrationLanguage } from "../dramaturgy/narration-catalog";
 import { PIECE_PASSAGES, PIECE_SCHEDULE } from "../dramaturgy/piece-schedule";
+import { resolveSubtitleChoice } from "../dramaturgy/subtitle-catalog";
 import { level as connectionsLevel } from "../levels/connections.level";
 import { startLevel } from "../levels/level.runtime";
 import { LEVEL_CATALOG } from "../levels/level-catalog";
@@ -45,6 +46,7 @@ try {
       show: {
         schedule: PIECE_SCHEDULE,
         language: resolveNarrationLanguage(request.get("language")),
+        subtitles: resolveSubtitleChoice(request.get("subtitles")),
         states: LEVEL_CATALOG,
         passages: PIECE_PASSAGES,
       },

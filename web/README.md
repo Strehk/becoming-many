@@ -55,7 +55,7 @@ Workers (`wrangler.jsonc`); unknown paths answer with `public/404.html`.
   (a finger, or the mouse) works on both, and takes over on a phone whose
   motion sensor is missing or not allowed.
 - **Settings**, from the gear or Esc, pause the piece. Grouped as general
-  (language, volume), flight (controls with the recommended one marked,
+  (language, volume, subtitles in German, English or French, or none), flight (controls with the recommended one marked,
   invert look, autopilot) and display (graphics, fullscreen), plus a timeline
   to jump between chapters; rows that do nothing for the chosen way are left
   out, and the page scrolls on small screens.

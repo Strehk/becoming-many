@@ -27,6 +27,13 @@ makes that mismatch harmless.
 measured recording lengths, and builds the served URL. Cue *times* are shared
 between languages; only the files switch.
 
+`subtitle-catalog.ts` answers which subtitle line shows at a narration
+position. Lines are timed per narration language in recording-local seconds
+(`subtitles-en-narration.ts`, `subtitles-de-narration.ts`), because the two
+readings differ in pace; every line carries its text in every subtitle
+language, so French, which has no recording, reads over either one. The
+choice of subtitle language is independent of the narration language.
+
 `show-levels.ts` answers which world state and sense strengths hold at a show
 time. Each cue carries the level it speaks over, exactly as it carries its
 recording: the level holds until the next cue starts, and before the first cue

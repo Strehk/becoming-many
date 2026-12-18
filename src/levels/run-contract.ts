@@ -1,6 +1,7 @@
 import type { Group, PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import type { FlightInputSource } from "../control/control-contract";
 import type { NarrationLanguage } from "../dramaturgy/narration-catalog";
+import type { SubtitleChoice } from "../dramaturgy/subtitle-catalog";
 import type { M5Runtime } from "../m5/m5-contract";
 import type { XrSessionControl } from "../world/xr-contract";
 import type { LevelPreset } from "./level-preset";
@@ -82,6 +83,10 @@ export interface Run {
   readonly readLanguage: () => NarrationLanguage | undefined;
   /** Replace speech in place; preserve playback, progress and flight. Static runs ignore it. */
   readonly setLanguage: (language: NarrationLanguage) => void;
+  /** Current subtitle choice; "off" for static runs, absent after unload. */
+  readonly readSubtitles: () => SubtitleChoice | undefined;
+  /** Change the main Show's subtitles in place. Static runs ignore it. */
+  readonly setSubtitles: (choice: SubtitleChoice) => void;
   /** Apply visitor preferences now and to parts the Run creates later. */
   readonly setPreferences: (preferences: RunPreferences) => void;
   readonly unload: () => Promise<void>;

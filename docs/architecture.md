@@ -118,7 +118,7 @@ saved desktop camera pose on exit.
 `worldBodyDirection` publishes the rendered axis before local gaze; Credits
 consumes this observation without reconstructing a heading or pitch offset.
 
-Show owns time, language, narration and presentation policy. Run exposes language
+Show owns time, language, subtitles, narration and presentation policy. Run exposes language
 independently of main transport availability and connects changes to Start.
 Sound prepares one silent replacement while current speech continues; neither
 language selection nor delayed replacement restarts or pauses the experience.
@@ -176,7 +176,7 @@ once; Show availability changes its observations without rebuilding the bar.
   and connects page exit to cleanup.
 - UI owns declared DOM, gestures, display state, listeners, and UI cleanup. It
   invokes owner commands and reads observations; it defines no experience policy.
-- Show owns one clock, transport, language, narration, and dramaturgy.
+- Show owns one clock, transport, language, subtitles, narration, and dramaturgy.
 - World owns one renderer, one animation loop, XR, resize, viewpoint publication,
   module execution, bounded streaming, and renderer disposal.
 - Control owns input mapping and locomotion. The viewer rig separates locomotion

@@ -50,6 +50,8 @@ export interface ConductorPageOptions {
     | "readAudioState"
     | "readLanguage"
     | "setLanguage"
+    | "readSubtitles"
+    | "setSubtitles"
   >;
   readonly xr: Run["xr"];
   readonly m5: Pick<NonNullable<Run["m5"]>, "readObservation"> | undefined;
@@ -255,6 +257,7 @@ export function mountConductorPage({
         playback,
         timeScale: sample.timeScale,
         language: run.readLanguage(),
+        subtitles: run.readSubtitles(),
         activeLevel: show?.readActiveLevel() ?? "tutorial",
         audioState: run.readAudioState(),
         m5: m5?.readObservation(),

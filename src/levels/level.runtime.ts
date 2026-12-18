@@ -279,6 +279,20 @@ class LevelRun {
     this.tutorial?.tutorial?.refreshLanguage();
   };
 
+  readonly readSubtitles: Run["readSubtitles"] = () => {
+    if (this.signal.aborted) return undefined;
+    return this.request.kind === "show"
+      ? (this.playback?.running.readSubtitles() ??
+          this.request.show.subtitles ??
+          "off")
+      : "off";
+  };
+
+  readonly setSubtitles: Run["setSubtitles"] = (choice) => {
+    if (this.signal.aborted || this.request.kind !== "show") return;
+    this.playback?.running.setSubtitles(choice);
+  };
+
   readonly readAudioState = (): AudioContextState => {
     if (this.signal.aborted) return "closed";
     return this.show?.readAudioState() ?? this.audio?.context.state ?? "closed";
